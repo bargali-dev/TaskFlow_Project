@@ -5,7 +5,7 @@ import User from "../models/User.js";
 import auth from "../middleware/auth.js";
 const router = Router();
 const tokenFor = (user) =>
-  jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
+  jwt.sign({ id: user._id }, process.env.JWT_SECRET,https://github.com/bargali-dev/TaskFlow_Project/security { expiresIn: "7d" });
 router.post("/register", async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
@@ -18,9 +18,7 @@ router.post("/register", async (req, res, next) => {
     if (await User.findOne({ email }))
       return res.status(409).json({ message: "Email already registered" });
     const user = await User.create({
-      name,
-      email,
-      password: await bcrypt.hash(password, 12),
+      name,email,password: await bcrypt.hash(password, 12),
     });
     res
       .status(201)
